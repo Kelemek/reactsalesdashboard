@@ -1,19 +1,7 @@
 import { useActionState, useState, useEffect } from 'react';
 import supabase from './supabase-client';
 
-
-function Form({ metrics, lastSelectedPerson, setLastSelectedPerson }) {
-  const [selectedPerson, setSelectedPerson] = useState('');
-
-  // Update local state when lastSelectedPerson or metrics change
-  useEffect(() => {
-    if (lastSelectedPerson) {
-      setSelectedPerson(lastSelectedPerson);
-    } else if (metrics.length > 0) {
-      setSelectedPerson(metrics[0].name);
-    }
-  }, [lastSelectedPerson, metrics]);
-
+function Form({ metrics }) {
   const [error, submitAction, isPending] = useActionState(
     async (previousState, formData) => {
       const newDeal = {
