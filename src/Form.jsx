@@ -1,14 +1,18 @@
-import { useActionState } from 'react';
+import { useActionState, useState, useEffect } from 'react';
 import supabase from './supabase-client';
 
 function Form({ metrics }) {
   const [error, submitAction, isPending] = useActionState(
     async (previousState, formData) => {
       const newDeal = {
-        name: formData.get('name'),
+        name: selectedPerson, // Use the selected person from state
         value: formData.get('value'),
       };
       console.log(newDeal);
+      
+      // Update the last selected person
+      setLastSelectedPerson(selectedPerson);
+      
       const { error } = await supabase.from('sales_deals').insert(newDeal);
       if (error) {
         console.error('Error adding deal: ', error.message);
@@ -45,7 +49,8 @@ function Form({ metrics }) {
           <select
             id="deal-name"
             name="name"
-            defaultValue={metrics?.[0]?.name || ''}
+            value={selectedPerson}
+            onChange={(e) => setSelectedPerson(e.target.value)}
             aria-required="true"
             aria-invalid={error ? 'true' : 'false'}
             disabled={isPending}
