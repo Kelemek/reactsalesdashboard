@@ -5,6 +5,7 @@ import Form from './Form';
 
 function Dashboard() {
   const [metrics, setMetrics] = useState([]);
+  const [lastSelectedPerson, setLastSelectedPerson] = useState('');
 
   useEffect(() => {
     fetchMetrics();
@@ -112,7 +113,11 @@ function Dashboard() {
           />
         </div>
       </div>
-      <Form metrics={metrics} />
+      <Form 
+        metrics={metrics} 
+        lastSelectedPerson={lastSelectedPerson}
+        setLastSelectedPerson={setLastSelectedPerson}
+      />
     </div>
   );
 };
